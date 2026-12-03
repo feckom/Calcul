@@ -1,0 +1,4 @@
+// Application icon embedded in Calcul.exe (shown in the taskbar, title bar and Explorer).
+#define IDI_APP 1
+
+IDI_APP ICON "calcul.ico"
