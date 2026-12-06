@@ -55,8 +55,8 @@ Android-style calculator for Windows 11 x64, written in modern C++20.
   the main value only when it differs from the displayed value; errors replace it in red.
 - Window: standard overlapped window with native caption, minimise, maximise and close. Dark title bar (DWM immersive mode).
 - Scaling: the design is drawn in fixed design units and scaled uniformly to the client area (centred, letterboxed). Minimum window size = design size at the current DPI (WM_GETMINMAXINFO). Mouse positions are mapped back with the same transform (`Renderer::toDesign`).
-- fx button at the top-left of the display pane (`toggleAt`) toggles scientific mode. Scientific keys (sin cos tan π / ln log x² √x / 1/x n! ± e) form three columns to the right of the memory column, on the keypad's four top rows. The window widens (`designWidth(Panels)`, 528 -> about 689 DIP); the keypad does not move.
-- Memory keys (MC MR M+ M−) are always a column right of the keypad (`kMemoryColumnX`, 495 DIP).
+- fx button at the top-left of the display pane (`toggleAt`) toggles scientific mode. Scientific keys (sin cos tan π / ln log x² √x / 1/x n! ± e) form three columns to the right of the memory column, on the keypad's four top rows. The window widens (`designWidth(Panels)`, 390 -> 516 DIP; height 354 DIP); the keypad does not move.
+- Memory keys (MC MR M+ M−) are always a column right of the keypad (`kMemoryColumnX`, 362 DIP).
 - Unary functions (x², √x, ±, sin/cos/tan, ln, log, 1/x, n!) apply to the whole current value; the expression
   is replaced by the result. Invalid results are ignored. Trigonometry uses degrees. π and e are inserted
   at the cursor (implicit * after a number). Values with exponent notation are re-entered as plain decimals.

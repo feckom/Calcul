@@ -125,9 +125,9 @@ void Expression::insertOpenParen() {
 
 void Expression::insertCloseParen() {
     int open = 0;
-    for (const Token& t : tokens_) {
-        if (t.kind == TokenKind::LParen) ++open;
-        else if (t.kind == TokenKind::RParen) --open;
+    for (std::size_t i = 0; i < cursor_; ++i) {
+        if (tokens_[i].kind == TokenKind::LParen) ++open;
+        else if (tokens_[i].kind == TokenKind::RParen && open > 0) --open;
     }
     if (open <= 0 || !endsOperand()) return;
     insertAtCursor(Token{TokenKind::RParen, ')'});

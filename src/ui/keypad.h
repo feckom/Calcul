@@ -76,7 +76,7 @@ inline constexpr int kKeyCount = static_cast<int>(sizeof(kKeys) / sizeof(kKeys[0
 // Both the memory column and the scientific columns use the keypad's four row positions,
 // so the keypad itself never moves.
 inline constexpr int kScientificColumns = 3;
-inline constexpr float kScientificColumnPitch = 54.0f;
+inline constexpr float kScientificColumnPitch = 42.0f;
 
 struct Panels {
     bool scientific = false;
@@ -133,7 +133,7 @@ inline int toggleAt(float x, float y) noexcept {
 // Design size of the window for the current mode. Scientific mode widens the window to the right.
 inline float designWidth(const Panels& p) noexcept {
     if (!p.scientific) return kWindowWidth;
-    return kMemoryColumnX + kScientificColumnPitch * kScientificColumns + kKeyRadius + 9.0f;
+    return kMemoryColumnX + kScientificColumnPitch * kScientificColumns + kKeyRadius + 10.0f;
 }
 
 inline float designHeight(const Panels&) noexcept {

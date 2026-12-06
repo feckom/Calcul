@@ -13,14 +13,14 @@ constexpr double kPi = 3.14159265358979323846;
 // Returns false for values that cannot be shown (infinite, NaN or too large).
 bool toEnterableText(double value, std::string& out) {
     if (!std::isfinite(value) || std::fabs(value) >= 1e15) return false;
-    if (std::fabs(value) < 1e-12) value = 0.0;  // cancels floating-point noise such as sin(180°)
     out = formatNumber(value);
-    if (out.find('e') != std::string::npos) {
+    if (out.find('e') != std::string::npos || out.find('E') != std::string::npos) {
         char buf[64];
         std::snprintf(buf, sizeof buf, "%.15f", value);
         out = buf;
-        while (out.back() == '0') out.pop_back();
-        if (out.back() == '.') out.pop_back();
+        while (out.size() > 1 && out.back() == '0') out.pop_back();
+        if (!out.empty() && out.back() == '.') out.pop_back();
+        if (out == "-0") out = "0";
     }
     return true;
 }
@@ -70,10 +70,10 @@ void Calculator::press(Key key) {
         case Key::Backspace: expr_.backspace(); leaveResultState(); break;
         case Key::Delete: expr_.erase(); leaveResultState(); break;
         case Key::Clear: expr_.clear(); leaveResultState(); break;
-        case Key::Left: expr_.moveLeft(); break;
-        case Key::Right: expr_.moveRight(); break;
-        case Key::Home: expr_.moveHome(); break;
-        case Key::End: expr_.moveEnd(); break;
+        case Key::Left: expr_.moveLeft(); leaveResultState(); break;
+        case Key::Right: expr_.moveRight(); leaveResultState(); break;
+        case Key::Home: expr_.moveHome(); leaveResultState(); break;
+        case Key::End: expr_.moveEnd(); leaveResultState(); break;
         case Key::MemoryClear: hasMemory_ = false; memory_ = 0.0; break;
         case Key::MemoryRecall:
             if (hasMemory_) insertConstant(memory_);
@@ -147,10 +147,15 @@ void Calculator::equals() {
         }
     }
     std::string resultText = formatNumber(r.value);
+    std::string enterable;
+    if (!toEnterableText(r.value, enterable)) {
+        // Value cannot be represented as a plain decimal (e.g. >= 1e15): keep the expression intact.
+        return;
+    }
     if (isCalculation) {
         history_.add(HistoryEntry{expr_.text(), resultText, currentUnixTime()});
     }
-    expr_.setText(resultText);
+    expr_.setText(enterable);
     showingResult_ = true;
 }
 

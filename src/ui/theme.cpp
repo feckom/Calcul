@@ -68,7 +68,7 @@ Theme loadSystemTheme() {
         t.functionKey = 0x2D2D2D;
         t.functionKeyPressed = 0x3D3D3D;
         t.disabledIcon = 0x5A5A5A;
-        t.accentOnPane = accent;
+        t.accentOnPane = luminance(accent) < 0.25f ? mix(accent, 0xFFFFFF, 0.4f) : accent;
     } else {
         t.pane = 0xF3F3F3;
         t.divider = 0xD6D6D6;

@@ -178,7 +178,8 @@ void Renderer::drawHistory(const HistoryScene& scene) {
 void Renderer::drawDisplay(const Calculator& calc) {
     const Expression& expr = calc.expression();
     const std::wstring text = formatDisplayExpression(expr.text());
-    const float width = kDisplayRight - kDividerX;
+    const float displayRight = designWidth_ - kDisplayRightMargin;
+    const float width = displayRight - kDividerX;
 
     ComPtr<IDWriteTextLayout> layout = makeLayout(text, fmtDisplay_.Get(), width, 400.0f, DWRITE_TEXT_ALIGNMENT_TRAILING);
     if (!layout) return;
@@ -189,7 +190,7 @@ void Renderer::drawDisplay(const Calculator& calc) {
     target_->DrawTextLayout(pt(kDividerX, originY), layout.Get(), brush(theme_.text));
 
     // Caret: exact position of the cursor index inside the laid-out text.
-    float caretX = kDisplayRight;
+    float caretX = displayRight;
     float caretTop = kDisplayBottom - kDisplayFontSize * 1.25f;
     float caretHeight = kDisplayFontSize * 1.25f;
     if (!text.empty()) {
@@ -310,25 +311,25 @@ void Renderer::drawKeyIcon(KeyIcon icon, float cx, float cy, std::uint32_t color
 
     switch (icon) {
         case KeyIcon::Fork:
-            line(cx, cy + 8.0f, cx, cy);
-            line(cx, cy, cx - 6.0f, cy - 7.0f);
-            line(cx, cy, cx + 6.0f, cy - 7.0f);
+            line(cx, cy + 6.5f, cx, cy);
+            line(cx, cy, cx - 5.0f, cy - 5.5f);
+            line(cx, cy, cx + 5.0f, cy - 5.5f);
             break;
         case KeyIcon::Clock:
-            target_->DrawEllipse(D2D1::Ellipse(pt(cx, cy), 8.5f, 8.5f), b, sw);
-            line(cx, cy, cx, cy - 4.5f);
-            line(cx, cy, cx + 3.5f, cy + 1.5f);
-            line(cx - 11.0f, cy - 3.0f, cx - 8.5f, cy);
-            line(cx - 11.0f, cy - 3.0f, cx - 7.5f, cy - 5.0f);
+            target_->DrawEllipse(D2D1::Ellipse(pt(cx, cy), 6.8f, 6.8f), b, sw);
+            line(cx, cy, cx, cy - 3.6f);
+            line(cx, cy, cx + 2.8f, cy + 1.2f);
+            line(cx - 8.8f, cy - 2.4f, cx - 6.8f, cy);
+            line(cx - 8.8f, cy - 2.4f, cx - 6.0f, cy - 4.0f);
             break;
         case KeyIcon::Backspace:
-            line(cx - 9.0f, cy, cx - 4.0f, cy - 7.0f);
-            line(cx - 4.0f, cy - 7.0f, cx + 10.0f, cy - 7.0f);
-            line(cx + 10.0f, cy - 7.0f, cx + 10.0f, cy + 7.0f);
-            line(cx + 10.0f, cy + 7.0f, cx - 4.0f, cy + 7.0f);
-            line(cx - 4.0f, cy + 7.0f, cx - 9.0f, cy);
-            line(cx - 1.0f, cy - 3.0f, cx + 5.0f, cy + 3.0f);
-            line(cx + 5.0f, cy - 3.0f, cx - 1.0f, cy + 3.0f);
+            line(cx - 7.5f, cy, cx - 3.2f, cy - 5.5f);
+            line(cx - 3.2f, cy - 5.5f, cx + 8.0f, cy - 5.5f);
+            line(cx + 8.0f, cy - 5.5f, cx + 8.0f, cy + 5.5f);
+            line(cx + 8.0f, cy + 5.5f, cx - 3.2f, cy + 5.5f);
+            line(cx - 3.2f, cy + 5.5f, cx - 7.5f, cy);
+            line(cx - 0.8f, cy - 2.4f, cx + 4.0f, cy + 2.4f);
+            line(cx + 4.0f, cy - 2.4f, cx - 0.8f, cy + 2.4f);
             break;
         case KeyIcon::None:
             break;
@@ -354,7 +355,7 @@ HistoryScene Renderer::layoutHistory(const Calculator& calc, float requestedScro
 
         float y = 0.0f;
         if (!hasPrev || day != prevDay) {
-            const float headerTop = hasPrev ? prevSeparator + 20.25f : 0.0f;
+            const float headerTop = hasPrev ? prevSeparator + 14.0f : 0.0f;
             const std::wstring label = day == today ? std::wstring(L"Today") : headerDateText(h.timestamp);
             ComPtr<IDWriteTextLayout> header = makeLayout(label, fmtHeader_.Get(), kHistoryTextWidth, kLineHeight, DWRITE_TEXT_ALIGNMENT_TRAILING);
             float headerWidth = 0.0f;
@@ -364,11 +365,11 @@ HistoryScene Renderer::layoutHistory(const Calculator& calc, float requestedScro
                 headerWidth = hm.width;
                 scene.texts.push_back(HistoryText{header, left, headerTop, theme_.headerText});
             }
-            const float underline = headerTop + 21.25f;
+            const float underline = headerTop + 17.5f;
             scene.rules.push_back(HistoryRule{right - headerWidth, right, underline, theme_.separator});
-            y = underline + 8.75f;
+            y = underline + 6.0f;
         } else {
-            y = prevSeparator + 8.75f;
+            y = prevSeparator + 6.0f;
         }
 
         const FormattedText expr = formatExpressionForHistory(h.expression);
@@ -391,7 +392,7 @@ HistoryScene Renderer::layoutHistory(const Calculator& calc, float requestedScro
 
         const float exprTop = y;
         const float resultTop = exprTop + exprHeight;
-        const float separator = resultTop + 28.25f;
+        const float separator = resultTop + 21.5f;
         const float blockWidth = std::max(em.width, rm.width);
 
         scene.texts.push_back(HistoryText{exprLayout, left, exprTop, theme_.text});

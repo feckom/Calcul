@@ -275,6 +275,37 @@ void testMemoryAndUnary() {
     CHECK_STR(r.expression().text(), "2");
 }
 
+void testBugFixes() {
+    // 1. Small results that formatNumber() prints in scientific notation (1e-05)
+    //    must not be corrupted into "1-05" on Equals.
+    Calculator small;
+    small.loadExpression("1/100000");
+    small.press(Key::Equals);
+    CHECK_STR(small.expression().text(), "0.00001");
+
+    // Very large results (>= 1e15) must not be corrupted into "1+16" on Equals.
+    Calculator large;
+    large.loadExpression("100000000*100000000");
+    large.press(Key::Equals);
+    CHECK_STR(large.expression().text(), "100000000*100000000");
+
+    // 2. Closing paren cannot be inserted before a matching '(' when cursor is moved left.
+    Expression paren;
+    paren.setText("1+(2");
+    paren.setCursor(1);  // right after '1', before '('
+    paren.insertCloseParen();
+    CHECK_STR(paren.text(), "1+(2");
+
+    // 3. Moving the cursor after "=" leaves result state so typing edits instead of wiping.
+    Calculator cur;
+    cur.loadExpression("2+3");
+    cur.press(Key::Equals);
+    CHECK_STR(cur.expression().text(), "5");
+    cur.press(Key::Left);
+    cur.pressDigit('1');
+    CHECK_STR(cur.expression().text(), "15");
+}
+
 }  // namespace
 
 int main() {
@@ -282,6 +313,7 @@ int main() {
     testEvaluation();
     testCalculatorFlow();
     testMemoryAndUnary();
+    testBugFixes();
 
     if (g_failures == 0) {
         std::cout << "All calcul core tests passed.\n";

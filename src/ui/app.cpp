@@ -143,8 +143,11 @@ LRESULT App::handleMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
                 }
                 return 0;
             } else {
-                pressedKey_ = keyAt(x, y);
-                SetCapture(hwnd_);
+                const int hit = keyAt(x, y);
+                if (hit >= 0 && keys_[static_cast<std::size_t>(hit)].action != KeyAction::Disabled) {
+                    pressedKey_ = hit;
+                    SetCapture(hwnd_);
+                }
             }
             invalidate();
             return 0;
@@ -156,7 +159,7 @@ LRESULT App::handleMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
             designPoint(lParam, x, y);
             if (pressedKey_ >= 0 && keyAt(x, y) == pressedKey_) applyKey(pressedKey_);
             pressedKey_ = -1;
-            ReleaseCapture();
+            if (GetCapture() == hwnd_) ReleaseCapture();
             invalidate();
             return 0;
         }
@@ -301,7 +304,9 @@ void App::applyPanels() {
     renderer_.setDesignSize(designWidth(panels_), height);
 
     const SIZE size = outerSizeForDesign(dpi_, panels_);
-    SetWindowPos(hwnd_, nullptr, 0, 0, size.cx, size.cy, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+    if (!IsZoomed(hwnd_)) {
+        SetWindowPos(hwnd_, nullptr, 0, 0, size.cx, size.cy, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+    }
     pressedKey_ = -1;
     clampHistoryScroll();
     invalidate();
