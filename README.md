@@ -119,5 +119,4 @@ Scientific mode is not yet shown: the automated capture could not toggle it. See
 
 ## License
 
-No license has been chosen yet. All rights are reserved by the copyright holder; the source is
-published for viewing only, and no permission to use, copy, modify or distribute it is granted.
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for the full text.

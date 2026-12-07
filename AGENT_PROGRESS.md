@@ -20,5 +20,5 @@
    clear history confirmation, memory keys, fx (scientific) toggle, resizing, light/dark theme.
 2. Optional: refine icons and font weight against the reference.
 3. Scientific-mode screenshot: the automated capture could not toggle `fx` (clicks did not register). Take it manually and save as `docs/screenshots/scientific.png`, then link it from README.md.
-4. Decide a license (none chosen yet; repo currently has no license file). Topics and description are already set on GitHub.
+4. License: MIT added (LICENSE file, README section updated). Topics and description are already set on GitHub.
 5. Decide whether the author e-mail in history (`feckom@gmail.com`) should stay public; changing it requires a history rewrite and explicit approval.
