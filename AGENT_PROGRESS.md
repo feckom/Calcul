@@ -3,6 +3,7 @@
 ## Status
 - Core library, Win32 + Direct2D UI, memory keys, scientific mode, system theme and app icon: done.
 - 2026-12-06: Fixed core & UI bugs (scientific-notation corruption on `=`, cursor-aware `)` insertion, cursor navigation leaving result state, display width in scientific mode, dark-mode accent contrast, disabled key & mouse capture handling) and compacted the window layout from 528×518 DIP to 390×354 DIP (516×354 in scientific mode). `build.bat` builds cleanly and all CTest unit tests pass.
+- 2026-12-07: App icon redrawn with a light palette (was near-black, hard to see on dark taskbars). Regenerated `calcul.ico` via `tools\make_icon.ps1`; `build.bat` and CTest pass.
 - Local Git repository initialized on 2026-12-03 (no remote).
 
 ## Known limitations

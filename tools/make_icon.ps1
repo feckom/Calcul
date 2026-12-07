@@ -34,12 +34,12 @@ function Draw-Icon([int]$size) {
     # Tile
     $tile = New-Object System.Drawing.Drawing2D.GraphicsPath
     Add-RoundRect $tile (0.02 * $s) (0.02 * $s) (0.96 * $s) (0.96 * $s) (0.20 * $s)
-    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#202020')), $tile)
+    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#F3F3F3')), $tile)
 
     # Display strip
     $disp = New-Object System.Drawing.Drawing2D.GraphicsPath
     Add-RoundRect $disp (0.12 * $s) (0.12 * $s) (0.76 * $s) (0.26 * $s) (0.05 * $s)
-    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#2D2D2D')), $disp)
+    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#FFFFFF')), $disp)
 
     # Caret on the display
     if ($size -ge 32) {
@@ -54,7 +54,7 @@ function Draw-Icon([int]$size) {
         $fmt = New-Object System.Drawing.StringFormat
         $fmt.Alignment = [System.Drawing.StringAlignment]::Far
         $fmt.LineAlignment = [System.Drawing.StringAlignment]::Center
-        $g.DrawString('145', $font, (New-Object System.Drawing.SolidBrush (New-Color '#FFFFFF')), (New-Object System.Drawing.RectangleF (0.12 * $s), (0.12 * $s), (0.68 * $s), (0.26 * $s)), $fmt)
+        $g.DrawString('145', $font, (New-Object System.Drawing.SolidBrush (New-Color '#1F1F1F')),(New-Object System.Drawing.RectangleF (0.12 * $s), (0.12 * $s), (0.68 * $s), (0.26 * $s)), $fmt)
         $font.Dispose()
     }
 
@@ -76,7 +76,7 @@ function Draw-Icon([int]$size) {
 }
 
 function New-Brush-Grey {
-    return New-Object System.Drawing.SolidBrush (New-Color '#4A4A4A')
+    return New-Object System.Drawing.SolidBrush (New-Color '#C8C8C8')
 }
 
 # Sizes stored in the .ico (256 is written as width/height byte 0)
