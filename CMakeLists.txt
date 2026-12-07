@@ -48,6 +48,9 @@ if(CALCUL_BUILD_UI)
         src/ui/resources/app.rc
         src/ui/resources/calcul.ico
     )
+    # Rebuild the resource (and so the exe icon) when calcul.ico changes.
+    set_source_files_properties(src/ui/resources/app.rc PROPERTIES
+        OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/resources/calcul.ico")
     target_link_libraries(Calcul PRIVATE calcul_core d2d1 dwrite dwmapi)
     target_compile_definitions(Calcul PRIVATE UNICODE _UNICODE NOMINMAX)
 endif()

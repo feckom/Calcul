@@ -34,17 +34,17 @@ function Draw-Icon([int]$size) {
     # Tile
     $tile = New-Object System.Drawing.Drawing2D.GraphicsPath
     Add-RoundRect $tile (0.02 * $s) (0.02 * $s) (0.96 * $s) (0.96 * $s) (0.20 * $s)
-    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#F3F3F3')), $tile)
+    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#202020')), $tile)
 
     # Display strip
     $disp = New-Object System.Drawing.Drawing2D.GraphicsPath
     Add-RoundRect $disp (0.12 * $s) (0.12 * $s) (0.76 * $s) (0.26 * $s) (0.05 * $s)
-    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#FFFFFF')), $disp)
+    $g.FillPath((New-Object System.Drawing.SolidBrush (New-Color '#2D2D2D')), $disp)
 
     # Caret on the display
     if ($size -ge 32) {
         $caretW = [Math]::Max(1.0, 0.012 * $s)
-        $g.FillRectangle((New-Object System.Drawing.SolidBrush (New-Color '#0067C0')), (0.82 * $s), (0.16 * $s), $caretW, (0.18 * $s))
+        $g.FillRectangle((New-Object System.Drawing.SolidBrush (New-Color '#E0453A')), (0.82 * $s), (0.16 * $s), $caretW, (0.18 * $s))
     }
 
     # Result digits (only where legible)
@@ -54,13 +54,13 @@ function Draw-Icon([int]$size) {
         $fmt = New-Object System.Drawing.StringFormat
         $fmt.Alignment = [System.Drawing.StringAlignment]::Far
         $fmt.LineAlignment = [System.Drawing.StringAlignment]::Center
-        $g.DrawString('145', $font, (New-Object System.Drawing.SolidBrush (New-Color '#1F1F1F')),(New-Object System.Drawing.RectangleF (0.12 * $s), (0.12 * $s), (0.68 * $s), (0.26 * $s)), $fmt)
+        $g.DrawString('145', $font, (New-Object System.Drawing.SolidBrush (New-Color '#FFFFFF')),(New-Object System.Drawing.RectangleF (0.12 * $s), (0.12 * $s), (0.68 * $s), (0.26 * $s)), $fmt)
         $font.Dispose()
     }
 
     # Keypad: 3x3 digit keys and an accent operator column
     $grey = New-Brush-Grey
-    $accent = New-Object System.Drawing.SolidBrush (New-Color '#0067C0')
+    $accent = New-Object System.Drawing.SolidBrush (New-Color '#E0453A')
     $r = 0.072 * $s
     $cols = @(0.27, 0.46, 0.65)
     $rows = @(0.52, 0.69, 0.86)
@@ -76,7 +76,7 @@ function Draw-Icon([int]$size) {
 }
 
 function New-Brush-Grey {
-    return New-Object System.Drawing.SolidBrush (New-Color '#C8C8C8')
+    return New-Object System.Drawing.SolidBrush (New-Color '#3A3A3A')
 }
 
 # Sizes stored in the .ico (256 is written as width/height byte 0)
